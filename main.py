@@ -35,7 +35,7 @@ def main():
                 print(f"Vers {node} : inaccessible")
             else:
                 path = reconstruct_path(predecessors, source, node)
-                distance = f"{distances[node]:g}"
+                distance = f"{distances[node]:f}"
                 print(
                     f"Vers {node} : distance = {distance}, "
                     f"chemin : {' -> '.join(path)}"

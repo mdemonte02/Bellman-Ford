@@ -1,4 +1,4 @@
-from math import isfinite
+from decimal import Decimal, InvalidOperation
 
 
 def read_graph(filename):
@@ -22,11 +22,11 @@ def read_graph(filename):
 
             # Conversion et validation du poids
             try:
-                weight = float(weight)
-            except ValueError:
+                weight = Decimal(weight)
+            except InvalidOperation:
                 raise ValueError(f"Poids invalide à la ligne {line_number}")
 
-            if not isfinite(weight):
+            if not weight.is_finite():
                 raise ValueError(f"Poids invalide à la ligne {line_number}")
 
             # Ajout des sommets sans doublons
